@@ -1,0 +1,25 @@
+# 示例 PKGBUILD
+# 用于测试 ZPM 的本地构建功能
+
+pkgname=example-app
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="一个示例应用程序"
+arch=('x86_64')
+url="https://example.com"
+license=('MIT')
+depends=('gtk3' 'glib2')
+makedepends=('meson' 'ninja')
+source=("${pkgname}-${pkgver}.tar.gz::https://example.com/${pkgname}-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "${pkgname}-${pkgver}"
+    meson setup build --prefix=/usr
+    ninja -C build
+}
+
+package() {
+    cd "${pkgname}-${pkgver}"
+    DESTDIR="${pkgdir}" ninja -C build install
+}
